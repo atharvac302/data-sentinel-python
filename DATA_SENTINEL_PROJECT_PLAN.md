@@ -57,7 +57,7 @@ Profiler ──► deterministic quality checks ──► anomaly detectors
                     PostgreSQL metadata store
 ```
 
-**Recommended stack:** Python, Pandas (or Polars if benchmarks justify it), SQLAlchemy, Pydantic, FastAPI, Streamlit, PostgreSQL, scikit-learn for optional detectors, pytest for verification, and Docker for repeatable deployment.
+**Recommended stack:** Python, Pandas (or Polars if benchmarks justify it), SQLAlchemy, Pydantic, FastAPI, Streamlit, PostgreSQL, and scikit-learn for optional detectors.
 
 Keep analysis logic independent of the dashboard and API. Both interfaces should call the same scan services and consume the same versioned result schema.
 
@@ -141,7 +141,7 @@ Suggested severity levels: **critical**, **high**, **medium**, **low**, and **in
 
 ### Phase 5 — Hardening and release (1 week)
 
-- Package with Docker Compose, environment-based configuration, database migrations, health checks, and deployment documentation.
+- Package with environment-based configuration, database migrations, health checks, and Streamlit Cloud deployment documentation.
 - Add operational metrics, log redaction, retention cleanup, backup guidance, and resource limits.
 - Run acceptance checks, security review of upload/database paths, and usability review with sample datasets.
 - **Exit:** documented deployment can be installed from a clean environment and completes the acceptance workflow.
@@ -165,8 +165,6 @@ data-sentinel/
 ├── migrations/
 ├── examples/              # Synthetic clean and flawed datasets
 ├── docs/
-├── Dockerfile
-├── compose.yaml
 ├── pyproject.toml
 └── README.md
 ```

@@ -11,14 +11,6 @@ Data Sentinel profiles tabular data, finds common quality issues, and flags unus
 - Calculate a repeatable 0–100 quality score and show severity counts, metrics, and sample evidence.
 - Browse scan history, download JSON, profile CSV, and findings CSV reports, and use the REST API.
 
-## Run with Docker Compose
-
-1. Copy `.env.example` to `.env`, then set unique `POSTGRES_PASSWORD` and `API_KEY` values. Use a URL-safe database password (hex characters work); `API_KEY` must contain at least 32 characters. Set `POSTGRES_ALLOWED_HOSTS` to the comma-separated hostnames permitted for PostgreSQL source scans.
-2. From this directory, run `docker compose up --build`.
-3. Open the dashboard at [http://localhost:8501](http://localhost:8501). The API documentation is at [http://localhost:8000/docs](http://localhost:8000/docs).
-
-The Compose stack starts PostgreSQL, the API, and the dashboard. Scan history is stored in PostgreSQL. The web ports bind to localhost by default. The default Compose password is for local development only; replace it before use beyond localhost.
-
 ## Run locally
 
 Requires Python 3.11 or later and a PostgreSQL server for durable shared scan history. A local SQLite file is used if `DATABASE_URL` is not set.
@@ -134,5 +126,5 @@ Old scan records are removed at service startup based on `RETENTION_DAYS`. Raw u
 sentinel/       Analysis engine, sources, API, settings, scan persistence
 dashboard.py    Streamlit application
 assets/         SVG brand mark
-compose.yaml    PostgreSQL, API, and dashboard services
+requirements.txt Streamlit Cloud dependency entrypoint
 ```
