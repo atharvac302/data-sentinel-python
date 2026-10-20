@@ -39,6 +39,27 @@ streamlit run dashboard.py
 
 The dashboard is served at port 8501 and API at port 8000. Protected API requests always require the `X-API-Key` header; set `API_KEY` to at least 32 characters. `POSTGRES_ALLOWED_HOSTS` is required for source-table scans and limits server connections to explicitly approved hostnames.
 
+## Deploy the dashboard to Streamlit Community Cloud
+
+1. Push this repository to GitHub. In Streamlit Community Cloud, create an app from the repository root and set the entrypoint to `dashboard.py`.
+2. Select Python 3.12 in Advanced settings (the default is also 3.12).
+3. Add the following values in the app's Secrets settings. Use a persistent PostgreSQL database for scan history; Community Cloud does not guarantee local-file persistence.
+
+```toml
+DATABASE_URL = "postgresql+psycopg://USER:PASSWORD@HOST:5432/DATABASE?sslmode=require"
+MAX_UPLOAD_MB = 50
+MAX_DATABASE_SCAN_MB = 50
+MAX_ROWS = 250000
+MAX_COLUMNS = 500
+POSTGRES_ALLOWED_HOSTS = "HOST"
+REDACTED_COLUMNS = "email,phone"
+RETENTION_DAYS = 30
+```
+
+Replace `USER`, `PASSWORD`, `HOST`, and `DATABASE` with the values from your database provider. URL-encode special characters in the username or password. `POSTGRES_ALLOWED_HOSTS` is only needed if you plan to scan source tables; it must contain the exact PostgreSQL hostnames allowed for scans. Use a read-only source database user. Do not add `.streamlit/secrets.toml` or `.env` to GitHub.
+
+Streamlit Community Cloud runs the dashboard only. The FastAPI service and `/docs` API are not hosted by this deployment; deploy the API separately if you need it. The database URL is required for durable history. Without it, the app falls back to local SQLite, whose data may be removed by the hosting platform.
+
 ## Tests
 
 Run the automated analysis, API, and source-adapter checks from the project directory:
